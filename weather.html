@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>天氣查詢系統</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; padding-top: 50px; }
+        .container { display: inline-block; text-align: left; padding: 20px; border: 1px solid #ccc; border-radius: 10px; }
+        input { padding: 8px; width: 200px; }
+        button { padding: 8px 15px; background-color: #2196F3; color: white; border: none; cursor: pointer; }
+        .result { margin-top: 20px; padding: 15px; background-color: #e3f2fd; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>縣市天氣查詢</h1>
+        <form method="POST">
+            <input type="text" name="city" placeholder="請輸入縣市名稱 (如：臺中市)" required>
+            <button type="submit">查詢</button>
+        </form>
+
+        {% if weather %}
+        <div class="result">
+            <h3>{{ weather.name }} 目前天氣狀況：</h3>
+            <p><strong>天氣現象：</strong> {{ weather.wx }}</p>
+            <p><strong>降雨機率：</strong> {{ weather.pop }} %</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
